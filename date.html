@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Date Anfrage</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+    let gewähltsDatum = '';
+let gewähltesEssen = '';
+  emailjs.init("rehDCnmb5bGfRdviy");
+</script>
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #fff0f5;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  #jaBtn {
+    padding: 14px 36px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #1D9E75;
+    color: white;
+    cursor: pointer;
+  }
+
+  #neinBtn {
+    padding: 14px 36px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #eee;
+    color: #555;
+    cursor: pointer;
+  }
+</style>
+<body>
+
+  <!-- Schritt 1: Die Frage -->
+  <div id="schritt1">
+    <h1>Möchtest du mit mir auf ein Date? 🥰</h1>
+    <button id="jaBtn" onclick="zeigeSchritt(2)">Ja!</button>
+    <button id="neinBtn">Nein</button>
+  </div>
+
+  <!-- Schritt 2: Datum wählen (am Anfang versteckt) -->
+  <div id="schritt2" style="display:none">
+    <h1>Wann soll es sein? 📅</h1>
+    <button class="optBtn" onclick="gewähltsDatum='Dieses Wochenende'; zeigeSchritt(3)">Dieses Wochenende</button>
+    <button class="optBtn" onclick="gewähltsDatum='Nächsten Samstag'; zeigeSchritt(3)">Nächsten Samstag</button>
+    <button class="optBtn" onclick="gewähltsDatum='Nächsten Freitag'; zeigeSchritt(3)">Nächsten Freitag</button>
+  </div>
+
+  <!-- Schritt 3: Essen wählen (am Anfang versteckt) -->
+  <div id="schritt3" style="display:none">
+    <h1>Was möchtest du essen? 🍽️</h1>
+    <button class="optBtn" onclick="gewähltesEssen='Italienisch'; zeigeSchritt(4)">Italienisch 🍝</button>
+    <button class="optBtn" onclick="gewähltesEssen='Japanisch'; zeigeSchritt(4)">Japanisch 🍣</button>
+    <button class="optBtn" onclick="gewähltesEssen='Ich koche!'; zeigeSchritt(4)">Ich koche für dich! 👨‍🍳</button>
+  </div>
+
+  <!-- Schritt 4: Ende -->
+  <div id="schritt4" style="display:none">
+  <h1>Ich freue mich so sehr! ❤️</h1>
+  <p>Unser Date ist gebucht! 🥂</p>
+</div>
+
+  <script>
+    // Nein-Button weglaufen
+    const neinBtn = document.getElementById('neinBtn');
+    neinBtn.addEventListener('mouseenter', function() {
+      const x = Math.random() * 300;
+      const y = Math.random() * 200;
+      neinBtn.style.position = 'absolute';
+      neinBtn.style.left = x + 'px';
+      neinBtn.style.top  = y + 'px';
+    });
+
+    // Schritte wechseln
+    function zeigeSchritt(nummer) {
+  document.getElementById('schritt1').style.display = 'none';
+  document.getElementById('schritt2').style.display = 'none';
+  document.getElementById('schritt3').style.display = 'none';
+  document.getElementById('schritt4').style.display = 'none';
+
+  document.getElementById('schritt' + nummer).style.display = 'block';
+
+  // E-Mail schicken wenn Schritt 4 erreicht wird
+  if (nummer === 4) {
+    emailjs.send("service_xjwc2py", "template_3htihar", {
+      datum: gewähltsDatum,
+      essen: gewähltesEssen,
+    });
+  }
+}
+
+    
+  </script>
+
+</body>
+</html>
